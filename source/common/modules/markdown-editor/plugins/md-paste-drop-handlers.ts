@@ -16,6 +16,7 @@
 
 import { type DOMEventHandlers } from '@codemirror/view'
 import html2md from '@common/util/html-to-md'
+import prepareClipboardTable from '@common/util/prepare-clipboard-table'
 import { configField } from '../util/configuration'
 import { pathBasename, pathDirname, pathExtname, relativePath } from '@common/util/renderer-path-polyfill'
 import { type SaveImageFromClipboardAPI } from 'source/app/service-providers/commands/save-image-from-clipboard'
@@ -125,7 +126,7 @@ export const mdPasteDropHandlers: DOMEventHandlers<any> = {
       const { boldFormatting, italicFormatting } = view.state.field(configField)
       const emphasis = italicFormatting
       const strong = boldFormatting.includes('*') ? '*' : '_'
-      const promise = html2md(html, true, { emphasis, strong })
+      const promise = html2md(prepareClipboardTable(html), true, { emphasis, strong })
         .then(md => {
           insertions.push(md)
         })
